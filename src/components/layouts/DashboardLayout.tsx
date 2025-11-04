@@ -5,7 +5,7 @@ export const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ child
     <div className="min-h-screen bg-gray-100/70">
       <div className=" mx-auto grid grid-cols-[260px_1fr]">
       <Sidebar />
-        <main>
+        <main className="pb-10">
           {children}
           </main>
       </div>

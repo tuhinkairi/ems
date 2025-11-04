@@ -3,7 +3,7 @@ import { mockStats } from '../data/mockData';
 import { Card } from './ui/Card';
 
 const StatCard: React.FC<{ title: string; value: number }> = ({ title, value }) => (
-  <Card className="flex flex-col items-start gap-2">
+  <Card className="flex flex-col items-start gap-2 bg-white">
     <div className="text-xs text-gray-500">{title}</div>
     <div className="text-2xl font-semibold">{value}</div>
   </Card>

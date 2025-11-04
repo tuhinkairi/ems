@@ -1,13 +1,21 @@
-import React from 'react';
 import { Card } from './ui/Card';
 
-export const ReviewStatus: React.FC = () => {
-  const steps = ['Under Review', 'Reviewers Assigned', 'Review in Progress', 'Reviews Completed', 'Decision Pending'];
+interface ReviewStatusProps {
+  steps: string[];
+  title:string
+}
+
+// const steps = ['Under Review', 'Reviewers Assigned', 'Review in Progress', 'Reviews Completed', 'Decision Pending'];
+
+export function ReviewStatus({ steps, title }: ReviewStatusProps) {
+  if (steps.length==0) {
+    return null
+  }
   return (
     <Card>
-      <div className="text-sm font-semibold mb-3">Peer Review Status</div>
+      <div className="text-sm font-semibold mb-3">{title}</div>
       <ol className="space-y-3 text-sm">
-        {steps.map((s, i) => (
+        {steps && steps.map((s, i) => (
           <li key={i} className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">{i + 1}</div>
             <div className="flex-1">{s}</div>
@@ -17,4 +25,4 @@ export const ReviewStatus: React.FC = () => {
       </ol>
     </Card>
   );
-};
+}
